@@ -14,11 +14,11 @@ With these instructions you focus data extraction on the data concerning the aut
 The client then returns the respective section from the XML file.
 
 `Franz Kafka:authors."Franz Kafka"`   
-`lifetime:`  
-`birthdate:`   
-`date:1883-7-3`   
-`death date:`   
-`date:1924-6-3`   
+&nbsp;&nbsp;&nbsp;&nbsp;`lifetime:`   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`birthdate:`   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date:1883-7-3`   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`death date:`     
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`date:1924-6-3`   
 
 
 Each of the XML files produced from the data collection on authors has the root element “authors”. This element name corresponds with the entry in identifiers.config. 
