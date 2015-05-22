@@ -20,12 +20,12 @@ myDistiller extracts data from all text files using file extensions listed in <c
 <b>Connector patterns</b>
 The first patterns used are the connector patterns. These are regular expressions reflecting basic data types like “date”, “numeric”, etc. These expressions are not applied directly, instead they are used by the following extraction processes, prevailingly the processes addressing named entities.
 <i>Examples:</i>   
-<code>numeric,numerics=\d+(&#91;\-\.\,&#93;\d+)\*   
-decimal,decimales=(\d{1,3}&#91;.,&#93;?)+\-?;;\d+&#91;,.&#93;\d+   
-WORD,WORDS=\b\p{Lu}+(&#91;\-\p{Lu}'&#93;+)?\b   
-Word,Words=\b\p{Lu}&#91;\p{Ll}'&#93;\*(\-?\p{Lu}&#91;\p{Ll}'&#93;\*)?\b   
-word,words=\b\p{L}\*(\-?\p{L}\*)?\b   
-year,years=&#91;1-2&#93;\d{3}(\-\d{1,2})?</code>   
+`numeric,numerics=\d+([-.\,]\d+)*`   
+`decimal,decimales=(\d{1,3}[.,]?)+-?;;\d+[,.]\d+`   
+`WORD,WORDS=\b\p{Lu}+([-\p{Lu}']+)?\b`   
+`Word,Words=\b\p{Lu}[\p{Ll}']*(-?\p{Lu}[\p{Ll}']*)?\b`   
+`word,words=\b\p{L}*(-?\p{L}*)?\b`   
+`year,years=[1-2]\d{3}(-\d{1,2})?`    
 
 There is one special syntax introduced here by myDistiller: “<code>;;</code>” separates alternative patterns that shall be applied for the same pattern definition. 
 
