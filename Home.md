@@ -85,7 +85,7 @@ The structure of the entries:
 Supported input
 ---
 
-myDistiller identifies the files it has to process by their **file extensions**. Valid extensions are listed in <code>extensions.list</code>.
+myDistiller identifies the files it has to process by their **file extensions**. Valid extensions are listed in <code>extensions.list</code>.   
 *For example:*   
 `txt`   
 `original`   
