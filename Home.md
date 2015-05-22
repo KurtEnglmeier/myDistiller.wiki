@@ -68,17 +68,17 @@ It uses the output directory to store extracted data.
 In the configuration directory it expects its auxiliary data and the patterns it shall operate on.
 The language selection (the international language string). For the time being it handles <code>en_US</code> and <code>es_ES</code>
 
-The structure of the entries:
+The structure of the entries:   
 `CONFIG_DIR=your configuration directory`   
 `INPUT_DIR=your input directory`   
 `OUTPUT_DIR=your output directory`   
 `LOCALE=your locale`
 
-<i>Example of the entries:</i>  
-<code><br>CONFIG_DIR=/Users/Literature/  
-<br>INPUT_DIR=/Users/Literature/IN  
-<br>OUTPUT_DIR=/Users/Literature/OUT  
-<br>LOCALE=en_US</code>  
+*Example of the entries:*    
+`CONFIG_DIR=/Users/Literature/`   
+`INPUT_DIR=/Users/Literature/IN`   
+`OUTPUT_DIR=/Users/Literature/OUT`   
+`LOCALE=en_US`
 
 ***Please make sure that you have the correct language code in your configuration file!*** This is very important because myDistiller converts all numbers expressed in words into numbers. For instance, it turns "five" into "5". Of course, this conversion is language dependent. If you apply the Spanish version of this conversion (triggered by the code entry in your configuration file) to English texts, your results will be disappointing. 
 
