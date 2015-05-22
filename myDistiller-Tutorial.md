@@ -92,15 +92,15 @@ Step 5: Define your word patterns
 ===
 Word patterns are only a bit different from named entities.They are a bit more “tolerant” concerning the whitespace between elements. They treat everything as whitespace that appears between elements. They consider an item as instance of a pattern even if its constituting elements appear on the extremes of a text. 
 For our economic text we defined a couple of patterns:
-
-<code>&gt;&gt;&gt;economy
-duration,durations=numeric."years"
-percent=numeric."%";"percent"
-decrease,decreases="shrink","decrease","decreased","shrank".?words.percent
-no change="remains";"remained".?words.percent,wort</code>
+    
+<code>&gt;&gt;&gt;economy    
+duration,durations=numeric."years"   
+percent=numeric."%";"percent"   
+decrease,decreases="shrink","decrease","decreased","shrank".?words.percent   
+no change="remains";"remained".?words.percent,wort</code>   
 
 With these instructions myDistiller produces the following annotation file (we just show a snippet of it):
-<code> ... e&lt;conomic situ&gt;ation in Greece is devastating; GDP &lt;decrease&gt;shrank by almost &lt;percent&gt;30 percent&lt;/percent&gt;&lt;/decrease&gt; in the past &lt;duration&gt;6 years&lt;/duration&gt;, the &lt;unemployment&gt;unemployment rate &lt;no change&gt;remains above &lt;percent&gt;25%&lt;/percent&gt;&lt;/no change&gt;&lt;/unemployment&gt;; and youth unemployment can be called only dramatic.
+<code> ... economic situation in Greece is devastating; GDP &lt;decrease&gt;shrank by almost &lt;percent&gt;30 percent&lt;/percent&gt;&lt;/decrease&gt; in the past &lt;duration&gt;6 years&lt;/duration&gt;, the &lt;unemployment&gt;unemployment rate &lt;no change&gt;remains above &lt;percent&gt;25%&lt;/percent&gt;&lt;/no change&gt;&lt;/unemployment&gt;; and youth unemployment can be called only dramatic.
 However, &lt;duration&gt;6 years&lt;/duration&gt; of recession have made clear that enforcing ... </code>
 The patterns mark durations and all instances of raising or falling phenomena or when they stay on the same level. If we want to link these changes with phenomenons we define a word pattern that may take the form <code>unemployment="unemployment".decrease;no change</code>
 Then we get the following XML file:
