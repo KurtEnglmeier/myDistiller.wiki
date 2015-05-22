@@ -33,11 +33,11 @@ You may ask yourself: again Regular Expressions? What is the difference between 
 Step 3: Define your named entities
 ===
 **Now it’s your turn!** Have a look on the following patterns:
-<code>lifetime=date:birthday.date:death day
-person,persons=Words:name."(".Words:nickname.")".lifetime
-person,persons=Words:name.lifetime
-os=”operating system”;”betriebssystem”.Words.decimal
-work,works=Words:german."(".Words:english.")"</code>
+`lifetime=date:birthday.date:death day`   
+`person,persons=Words:name."(".Words:nickname.")".lifetime`   
+`person,persons=Words:name.lifetime`   
+`os=”operating system”;”betriebssystem”.Words.decimal`   
+`work,works=Words:german."(".Words:english.")"`   
 
 If you apply them to the test text you see that they work fine for the final section, the biography section:
 &lt;person&gt;&lt;name&gt;Franz Kafka&lt;/name&gt; (&lt;lifetime&gt;&lt;birthday&gt;&lt;date&gt;3-7-1883&lt;/date&gt;&lt;/birthday&gt; – &lt;death day&gt;&lt;date&gt;3-6-1924&lt;/date&gt;&lt;/death day&gt;&lt;/lifetime&gt;&lt;/person&gt;) was a German-language writer of novels and short stories, regarded by critics as one of the most influential authors of the 20th century. Kafka strongly influenced genres such as existentialism. Most of his works, such as &lt;work&gt;&lt;german&gt;"Die Verwandlung"&lt;/german&gt; (&lt;english&gt;"The Metamorphosis"&lt;/english&gt;)&lt;/work&gt;, ...
