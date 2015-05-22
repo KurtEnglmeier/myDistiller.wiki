@@ -1,3 +1,5 @@
+# Tutorial #
+
 myDistiller helps you to extract the information you need from text or any other source of unstructured data. Information usually follows a particular pattern, its meaning emerges from unique patterns depicted by data. myDistiller helps you to describe these patterns. 
 However, myDistiller does not stop here. Usually you don’t look just for a particular thing. Instead you need a bundle of data that underpins the broad scope of the information you require. 
 For instance, if you are looking for a new phone you have a couple of qualities in mind the phone should have, such as the resolution of the camera (in megapixels), the resolution of the screen, the operating system it is equipped with, and the size of the internal storage. 
