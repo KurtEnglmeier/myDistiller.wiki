@@ -96,9 +96,12 @@ Auxiliary files
 myDistiller requires three auxiliary files. They serve to convert months, weekdays, and numbers, that are expressed by words, into numeric representations.
 
 For English language support these files are
-<code>months.words<br>
-<br>weekdays.words
-<br>number.words</code>
+
+`months.words`
+
+`weekdays.words`
+
+`number.words`
 
 For Spanish language support use:
 `meses.palabras  
