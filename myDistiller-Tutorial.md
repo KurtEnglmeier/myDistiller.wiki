@@ -102,7 +102,7 @@ For our economic text we defined a couple of patterns:
 With these instructions myDistiller produces the following annotation file (we just show a snippet of it):   
 <code> ... economic situation in Greece is devastating; GDP &lt;decrease&gt;shrank by almost &lt;percent&gt;30 percent&lt;/percent&gt;&lt;/decrease&gt; in the past &lt;duration&gt;6 years&lt;/duration&gt;, the &lt;unemployment&gt;unemployment rate &lt;no change&gt;remains above &lt;percent&gt;25%&lt;/percent&gt;&lt;/no change&gt;&lt;/unemployment&gt;; and youth unemployment can be called only dramatic.
 However, &lt;duration&gt;6 years&lt;/duration&gt; of recession have made clear that enforcing ... </code>   
-The patterns mark durations and all instances of raising or falling phenomena or when they stay on the same level. If we want to link these changes with phenomenons we define a word pattern that may take the form <code>unemployment="unemployment".decrease;no change</code>
+The patterns mark durations and all instances of raising or falling phenomena or when they stay on the same level. If we want to link these changes with phenomenons we define a word pattern that may take the form <code>unemployment="unemployment".decrease;no change</code>    
 Then we get the following XML file:   
 ![economyxml](https://cloud.githubusercontent.com/assets/12561070/7776545/61846f40-00c4-11e5-843a-0682de13e753.jpg)
 
@@ -118,34 +118,34 @@ Consider the line “Franz Kafka (3 July 1883 – 3 June 1924)”. The space bet
 *Things may be different if we approach the dates indicating Kafka’s lifetime.* There are dashes and parentheses. One may say, these characters are also whitespace. Between elements of the same type, the so-called plurals, these characters are quite rare. However, between elements of different types it’s quite common to see more instances of whitespace. In our example, we treat parentheses as whitespace. In fact, myDistiller treats anything between elements as whitespace! This means it applies the Regular Expression (“.”) as long as it doesn’t encounter the next element. 
 
 Using these defaults for white space between elements of different types and elements in plural, i.e. elements of the same type, myDistiller correctly identifies Kafka’s lifetime by the instruction <code>lifetime=.date:birthday.date:death day</code>. 
-We get the following annotation: <code>Franz Kafka (&lt;lifetime&gt;&lt;birthday&gt;&lt;date&gt;3-7-1883&lt;/date&gt;&lt;/birthday&gt; – &lt;death day&gt;&lt;date&gt;3-6-1924&lt;/date&gt;&lt;/death day&gt;&lt;/lifetime&gt;) </code>
-If we want to include now Kafka’s name, we expand our instruction to: <code>person,persons=Words:name.lifetime</code>
-Note that we use <code>:name</code> to mark the Words as names. This instruction results in <code>&lt;&gt;person&gt;&lt;name&gt;Biography  Franz Kafka&lt;/name&gt; (&lt;lifetime&gt;&lt;birthday&gt;&lt;date&gt;3-7-1883&lt;/date&gt;&lt;/birthday&gt; – &lt;death day&gt;&lt;date&gt;3-6-1924&lt;/date&gt;&lt;/death day&gt;&lt;/lifetime&gt;&lt;/person&gt;).</code> Ooops, here we got a bit too much! This happens because the default whitespace between the element “Word” includes the new line character that is located between “Biography” and “Franz”. In many cases, like in forms, the new line character separates elements of different types from each other. Thus, we cannot treat “new line” as whitespace. 
+We get the following annotation: <code>Franz Kafka (&lt;lifetime&gt;&lt;birthday&gt;&lt;date&gt;3-7-1883&lt;/date&gt;&lt;/birthday&gt; – &lt;death day&gt;&lt;date&gt;3-6-1924&lt;/date&gt;&lt;/death day&gt;&lt;/lifetime&gt;) </code>   
+If we want to include now Kafka’s name, we expand our instruction to: <code>person,persons=Words:name.lifetime</code>    
+Note that we use <code>:name</code> to mark the Words as names. This instruction results in <code>&lt;person&gt;&lt;name&gt;Biography  Franz Kafka&lt;/name&gt; (&lt;lifetime&gt;&lt;birthday&gt;&lt;date&gt;3-7-1883&lt;/date&gt;&lt;/birthday&gt; – &lt;death day&gt;&lt;date&gt;3-6-1924&lt;/date&gt;&lt;/death day&gt;&lt;/lifetime&gt;&lt;/person&gt;).</code> Ooops, here we got a bit too much! This happens because the default whitespace between the element “Word” includes the new line character that is located between “Biography” and “Franz”. In many cases, like in forms, the new line character separates elements of different types from each other. Thus, we cannot treat “new line” as whitespace. 
 
-We need to instruct myDistiller to apply a **different set of characters for whitespace**. This can be achieved in two steps:
-In myDistiller’s configuration file <code>Distiller4.config</code> we define a our whitespace by adding the following line: 
-<code>LIMITnoNL=&91; \t\f,–&93;</code>. 
+We need to instruct myDistiller to apply a **different set of characters for whitespace**. This can be achieved in two steps:   
+In myDistiller’s configuration file <code>Distiller4.config</code> we define a our whitespace by adding the following line:    
+<code>LIMITnoNL=[ \t\f,–]</code>.    
 Yes, the right hand side is Regular Expression. It includes space, tab, form feed, dash, and even comma. The name starts and has to start with the word “LIMIT”, the rest is optional and it’s up to you what name you chose. Our whitespace is called “noNL”, for “without new line”. 
-In the file containing your named entities you add the line <code>limit-plurals=noNL</code>. You can do this above any section heading (indicated by “>>>”). Then your whitespace policy is applied to all named entities. If you put it into the “author” section then the application of this policy is restricted just to this section:
-<code>&gt;&gt;&gt;authors
-limit-plurals=noNL
-lifetime=.date:birthday.date:death day
-person,persons=Words:name.lifetime</code>
+In the file containing your named entities you add the line <code>limit-plurals=noNL</code>. You can do this above any section heading (indicated by “>>>”). Then your whitespace policy is applied to all named entities. If you put it into the “author” section then the application of this policy is restricted just to this section:   
+`>>>authors`   
+`limit-plurals=noNL`   
+`lifetime=.date:birthday.date:death day`   
+`person,persons=Words:name.lifetime`   
 
 You can even put the whitespace definition just before the “person” instruction. Then your policy is valid from here on. 
-You may ask now, “Is there a way back to the default whitespace?” Yes, there is! It requires to additional lines in the configuration file, we strongly recommend:
+You may ask now, “Is there a way back to the default whitespace?” Yes, there is! It requires to additional lines in the configuration file, we strongly recommend:   
 <code>LIMITdefault-whitespace-plurals=\s</code>
 
-With these two instructions you can set your whitespace policy back to default by a further instruction, after the “person” pattern, for instance:
+With these two instructions you can set your whitespace policy back to default by a further instruction, after the “person” pattern, for instance:   
 
-<code>&gt;&gt;&gt;authors
-lifetime=.date:birthday.date:death day
-limit-plurals=noNL
-person,persons=Words:name.lifetime
-limit-plurals=default-whitespace-plurals</code>
+`>>>authors`   
+`lifetime=.date:birthday.date:death day`   
+`limit-plurals=noNL`    
+`person,persons=Words:name.lifetime`    
+`limit-plurals=default-whitespace-plurals`    
 
-If you think your whitespace policies should be valid in general, for all your patterns, then add the following lines in the configuration file:
-<code>LIMITdefault-space-plurals=\s</code>
+If you think your whitespace policies should be valid in general, for all your patterns, then add the following lines in the configuration file:   
+<code>LIMITdefault-space-plurals=\s</code>   
 myDistillers takes the policy marked by “LIMITdefault-space-plurals” as default whitespace policy for all data sets.
 
 In particular, when you start with myDistiller we recommend that you set your default whitespace policies in both cases to space, tab, new line, carriage return, form feed. You may use the Regex “\s” or the more explicit (and equivalent) definition “&91; \t\n\r\f&93”;.
