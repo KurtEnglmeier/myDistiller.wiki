@@ -12,12 +12,12 @@ Step 1: Check your connector.patterns
 ===
 These patterns are your most basic stock of patterns. They refer to numeric items, decimals, words (upper/mixed/lower caps), and phrases. If you are not familiar with Regular Expressions leave them as they are. Please remember, all other patterns just use these patterns. They are never shown explictly as annotated data or are shown in the XML file!
     
-`numeric,numerics=\d+(&#91;\-\.,&#93;\d+)&#42;`   
-`decimal,decimals=(\d{1,3}&#91;.,&#93;?)+\-?;;\d+&#91;,.&#93;\d+`   
-`WORD,WORDS=\b\p{Lu}+(&#91;\-\p{Lu}'&#93;+)?\b`   
-`Word,Words="?\p{Lu}&#91;\p{L}'&#93;&#42;(\-?\p{Lu}&#91;\p{L}'&#93;&#42;)?"?`   
-`word,words=\b&#91;\p{L}\p{N}&#93;&#91;\p{L}\p{N}'&#93;&#42;(\-&#91;\p{L}\p{N}&#93;&#91;\p{L}\p{N}'\-&#93;&#42;)?\b`   
-`phrase,phrases=\b&#91;"'\p{L}\p{N}&#93;&#42;(&#91;, /\-"'\p{L}\p{N}&#93;&#42;)?\b`   
+`numeric,numerics=\d+([-.,]\d+)*`   
+`decimal,decimals=(\d{1,3}[.,]?)+-?;;\d+[,.]\d+`   
+`WORD,WORDS=\b\p{Lu}+([-\p{Lu}']+)?\b`   
+`Word,Words="?\p{Lu}[\p{L}']*(-?\p{Lu}[\p{L}']*)?"?`   
+`word,words=\b[\p{L}\p{N}][\p{L}\p{N}']*(-[\p{L}\p{N}][\p{L}\p{N}'-]*)?\b`   
+`phrase,phrases=\b["'\p{L}\p{N}]*([, /-"'\p{L}\p{N}]*)?\b`   
 
 Step 2: Check your basic named entities
 ===
