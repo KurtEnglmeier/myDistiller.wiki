@@ -46,7 +46,7 @@ Self-service discovery addresses, among other things, ad-hoc requests for discov
 Mining XML
 ===
 
-If you want to further process myDistiller's XML file we recommend its tool called searchClient. It lets you locate, extract, and unify sections from and across XML files. For more information please check out [myDistiller's search client]
+If you want to further process myDistiller's XML file we recommend its tool called searchClient. It lets you locate, extract, and unify sections from and across XML files. For more information please check out [myDistiller's search client](myDistiller's search client)
 
 Tutorial
 ===
