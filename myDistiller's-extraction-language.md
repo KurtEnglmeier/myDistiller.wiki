@@ -134,15 +134,15 @@ If you want to allow different characters as white space, between words for exam
 By default, myDistiller allows just blanks appearing between pattern elements of the same type, that is, types set in plural (like words). It allows up to four blanks between them.
 
 If you want to handle white space a bit more context-sensitive, you should add your own definitions. Let's say, you may include line breaks and tabs. In the configuration file, you should add a line like: <code>LIMITincludeLineBreaksAndTabs=&#91; \t\n\r&#93;</code> 
-Next you add the following instruction in, say, your definitions for named entities:
-<code>limit-plurals=includeLineBreaksAndTabs
-name,names=Words."Inc.";"company";"Gmbh"
-...</code>
+Next you add the following instruction in, say, your definitions for named entities:   
+`limit-plurals=includeLineBreaksAndTabs`   
+`name,names=Words."Inc.";"company";"Gmbh"`   
+`...`   
 You may define it as general instruction for all named entities, but you can also limit it to one of your content-specific sections:
-<code>>>>authors
-limit-plurals=includeLineBreaksAndTabs
-lifetime=date:birthday.date:death day
-...</code>
+`>>>authors`   
+`limit-plurals=includeLineBreaksAndTabs`   
+`lifetime=date:birthday.date:death day`   
+`...`   
 
 Probably the more interesting question is: What's happening between pattern elements of different types like "Address", name, street, city, country, "birth day", date etc.? In general, myDistiller ignores **everything** between tagged elements and key expressions, no matter how far they are apart.
 Between <code>Address</code> and <code><name>John Smith</name></code> myDistiller ignores everything unless it's a tag or a constant like <code>Birth day</code>.
