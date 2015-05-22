@@ -69,18 +69,16 @@ In the configuration directory it expects its auxiliary data and the patterns it
 The language selection (the international language string). For the time being it handles <code>en_US</code> and <code>es_ES</code>
 
 The structure of the entries:
-<code>CONFIG_DIR=your configuration directory<br>
-INPUT_DIR=your input directory  
-
-OUTPUT_DIR=your output directory  
-
-LOCALE=your locale</code>  
+<br><code>CONFIG_DIR=your configuration directory
+<br>INPUT_DIR=your input directory  
+<br>OUTPUT_DIR=your output directory  
+<br>LOCALE=your locale</code>  
 
 <i>Example of the entries:</i>  
-<code>CONFIG_DIR=/Users/Literature/  
-INPUT_DIR=/Users/Literature/IN  
-OUTPUT_DIR=/Users/Literature/OUT  
-LOCALE=en_US</code>  
+<code><br>CONFIG_DIR=/Users/Literature/  
+<br>INPUT_DIR=/Users/Literature/IN  
+<br>OUTPUT_DIR=/Users/Literature/OUT  
+<br>LOCALE=en_US</code>  
 
 ***Please make sure that you have the correct language code in your configuration file!*** This is very important because myDistiller converts all numbers expressed in words into numbers. For instance, it turns "five" into "5". Of course, this conversion is language dependent. If you apply the Spanish version of this conversion (triggered by the code entry in your configuration file) to English texts, your results will be disappointing. 
 
@@ -89,8 +87,8 @@ Supported input
 
 myDistiller identifies the files it has to process by their **file extensions**. Valid extensions are listed in <code>extensions.list</code>.
 <i>For example:</i>
-<code>txt
-original</code>
+<code><br>txt
+<br>original</code>
 
 Auxiliary files
 ---
@@ -98,20 +96,20 @@ Auxiliary files
 myDistiller requires three auxiliary files. They serve to convert months, weekdays, and numbers, that are expressed by words, into numeric representations.
 
 For English language support these files are
-<code>months.words
-weekdays.words
-number.words</code>
+<code><br>months.words
+<br>weekdays.words
+<br>number.words</code>
 
 For Spanish language support use:
-<code>meses.palabras
-dias.palabras
-numerales.palabras</code>
+<code><br>meses.palabras
+<br>dias.palabras
+<br>numerales.palabras</code>
 
 
 These auxiliary data have the form number in <code>words=number</code>. myDistiller replaces number in words by number.
 <i>Example:</i>
-<code>nineteen=19 in numbers.words
-march=3 in months.words</code>
+<code><br>nineteen=19 in numbers.words
+<br>march=3 in months.words</code>
 
 Document collections
 ---
