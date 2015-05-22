@@ -21,10 +21,10 @@ These patterns are your most basic stock of patterns. They refer to numeric item
 
 Step 2: Check your basic named entities
 ===
-<code>date,dates=(\d{4}|\d{2})&#91;.\-/&#93;\d{1,2}&#91;.\-/&#93;\d{1,2};;\d{1,2}&#91;.\-/&#93;\d{1,2}&#91;&#93;.\-/&#93;(\d{4}|\d{2})
-month,months=\d{1,2}\-\d{4};;\d{4}\-\d{1,2}
-&#35; Pattern for British zip codes:
-zipcode,zipcodes=\b&#91;A-Z&#93;{1,2}&#91;0-9R&#93;&#91;0-9A-Z&#93;? &#91;0-9&#93;&#91;ABD-HJLNP-UW-Z&#93;{2}\b</code>
+`date,dates=(\d{4}|\d{2})[.-/]\d{1,2}[.-/]\d{1,2};;\d{1,2}[.-/]\d{1,2}[].-/](\d{4}|\d{2})`   
+`month,months=\d{1,2}-\d{4};;\d{4}-\d{1,2}`   
+`# Pattern for British zip codes:`   
+`zipcode,zipcodes=\b[A-Z]{1,2}[0-9R][0-9A-Z]? [0-9][ABD-HJLNP-UW-Z]{2}\b`   
 
 *Please remember that all expressions representing numbers such as “five”, “four point six” or “July” are converted into their corresponding number representations: “5”, “4.6”, “7”. Dates are formatted into Day-Month-Year (dd-MM-yyyy).*
 
