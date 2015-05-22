@@ -69,10 +69,10 @@ In the configuration directory it expects its auxiliary data and the patterns it
 The language selection (the international language string). For the time being it handles <code>en_US</code> and <code>es_ES</code>
 
 The structure of the entries:
-<br><code>CONFIG_DIR=your configuration directory
-<br>INPUT_DIR=your input directory  
-<br>OUTPUT_DIR=your output directory  
-<br>LOCALE=your locale</code>  
+`CONFIG_DIR=your configuration directory`
+`INPUT_DIR=your input directory  `
+`OUTPUT_DIR=your output directory  `
+`LOCALE=your locale`
 
 <i>Example of the entries:</i>  
 <code><br>CONFIG_DIR=/Users/Literature/  
