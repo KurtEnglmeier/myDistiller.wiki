@@ -18,7 +18,7 @@ In this process, myDistiller uses the following external data:
 myDistiller extracts data from all text files using file extensions listed in <code>extensions.list</code>
 
 <b>Connector patterns</b>
-The first patterns used are the connector patterns. These are regular expressions reflecting basic data types like “date”, “numeric”, etc. These expressions are not applied directly, instead they are used by the following extraction processes, prevailingly the processes addressing named entities.
+The first patterns used are the connector patterns. These are regular expressions reflecting basic data types like “date”, “numeric”, etc. These expressions are not applied directly, instead they are used by the following extraction processes, prevailingly the processes addressing named entities.   
 <i>Examples:</i>   
 `numeric,numerics=\d+([-.\,]\d+)*`   
 `decimal,decimales=(\d{1,3}[.,]?)+-?;;\d+[,.]\d+`   
@@ -37,12 +37,12 @@ Basic named entities are the first elements to be identified and tagged. They <b
 <i>Example:</i>   
 <code>date,dates=\d{4}-\d{1,2}-\d{1,2};;\d{1,2}&#91;/.]\d{1,2}&#91;./&#93;\d{4};;\d{4}-\d{1,2}</code>
 
-This process tags basic named entities in texts. You will find these elements in XML tags. 
+This process tags basic named entities in texts. You will find these elements in XML tags.   
 <i>Example:</i> <code><date>2011-7-29</date></code> 
 
 Process 3: Named entities
 ---
-Named entities represent the first more complex patterns. They are made of regular expressions, fixed expressions, and connector patterns.
+Named entities represent the first more complex patterns. They are made of regular expressions, fixed expressions, and connector patterns.   
 <i>Example:</i>   
 `time from="from".year:year`   
 `time to="to".year:year`   
@@ -88,14 +88,14 @@ This process is the flag ship among myDistiller’s information extraction proce
 `birthplace="born".Words`   
 `author,authors=Words:name.lifetime."german"`   
 
-This process results in more complex information patterns identified in and extracted from texts.
+This process results in more complex information patterns identified in and extracted from texts.   
 <i>Example:</i>   
 <code><author><name>Franz Kafka</name><lifetime>(<birthdate><date>1883-7-3</date></birthdate> – <death date><date>1924-6-3</date></death date>)</lifetime> was a German</author></code>
 
 Different documents different patterns
 ---
 Many named entities, all basic named entities and all connector patterns can be applied to all kind of documents. However, the more complex the word pattern the higher the probability that this pattern can be applied just to one kind of document. 
-In general, the patterns listed as named entities or word patterns are applied to all kind of documents. These are **generic patterns**. If they appear below a specific header indicating a certain type of document they are applied exclusively to this type of documents (**specific patterns**). All patterns up to the first <code>>>>header</code> are considered being generic. 
+In general, the patterns listed as named entities or word patterns are applied to all kind of documents. These are **generic patterns**. If they appear below a specific header indicating a certain type of document they are applied exclusively to this type of documents (**specific patterns**). All patterns up to the first <code>>>>header</code> are considered being generic.    
 <i>Example:</i>   
 `>>>authors`   
 `birthplace="born".Words`   
@@ -106,7 +106,7 @@ In general, the patterns listed as named entities or word patterns are applied t
 
 The identifiers following the three brackets (“>>>”) represent unique variable names for the document collection “authors”. All patterns listed <b>before</b> the first set of brackets are considered as generic patterns, i.e. they will be applied to <b>all</b> document collections.
 
-myDistiller classifies documents along their most significant header as defined by the user.
+myDistiller classifies documents along their most significant header as defined by the user.   
 <i>Example:</i>   
 <code>authors=WIKIPEDIA</code>   
 The classifiers are listed in the file <code>identifiers.config</code>.
@@ -130,10 +130,10 @@ If you define a pattern like <code>myExpression="foo".word</code> (using the def
 The second way to avoid excessive consumption of words is using a limiting expression after <code>words</code>: <code>myExpression="foo".words.foo</code>. The resulting tag is the same, but <code>words</code> stops in consumption with the word "after".
 
 If you want to allow different characters as white space, between words for example, then change or add the following line in your configuration file <code>Distiller4.config</code>:
-<code>LIMITdefault-space-plurals=&#91; &#93;</code>
+<code>LIMITdefault-space-plurals=&#91; &#93;</code>   
 By default, myDistiller allows just blanks appearing between pattern elements of the same type, that is, types set in plural (like words). It allows up to four blanks between them.
 
-If you want to handle white space a bit more context-sensitive, you should add your own definitions. Let's say, you may include line breaks and tabs. In the configuration file, you should add a line like: <code>LIMITincludeLineBreaksAndTabs=&#91; \t\n\r&#93;</code> 
+If you want to handle white space a bit more context-sensitive, you should add your own definitions. Let's say, you may include line breaks and tabs. In the configuration file, you should add a line like: <code>LIMITincludeLineBreaksAndTabs=&#91; \t\n\r&#93;</code>    
 Next you add the following instruction in, say, your definitions for named entities:   
 `limit-plurals=includeLineBreaksAndTabs`   
 `name,names=Words."Inc.";"company";"Gmbh"`   
