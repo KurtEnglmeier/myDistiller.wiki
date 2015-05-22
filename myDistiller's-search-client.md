@@ -14,7 +14,7 @@ With these instructions you focus data extraction on the data concerning the aut
 The client then returns the respective section from the XML file.
 
 `Franz Kafka:authors."Franz Kafka"`   
-`lifetime:`   
+`lifetime:`  
 `birthdate:`   
 `date:1883-7-3`   
 `death date:`   
