@@ -69,46 +69,46 @@ Operator|Function
 <big><big><b>'</b></big></big>regex<big><big><b>'</b></big></big>|Expressions indicated between simple quotation marks are treated as ***Regular Expressions***. Please be careful when using groups please mark them as non-capturing groups (using ?:)! myDistiller internally uses capturing groups and named capturing groups. Your groups may interfer with myDistiller's groups resulting in irritating results. For myDistiller, dots also include line breaks.
 <big><big><b>#</b></big></big>|Comment: any statement after the dash sign is ignored as instruction and thus treated as comment.
 
-The result of this step are further elements tagged in the text.
-<i>Example:</i>
-<code><nombre>don BELARMINO EMILIO RUZ JEREZ</nombre></code>
+The result of this step are further elements tagged in the text.   
+<i>Example:</i>  
+<code><nombre>don BELARMINO EMILIO RUZ JEREZ</nombre></code>   
 
 Process 4: Location-based patterns (optional)
 ---
 There are expressions that can be best identified based on their location in text. This means they appear before, after, or between significant other expressions and follow typical patterns. The adjective trailing the name of a person and heading her civil status is assumed to express the person’s nationality.
-The brackets “>” and “<“ indicate if the term appears after or before the expression. The “<“- or “>”-expressions may appear anywhere in the statement.
-<i>Example:</i> 
-<code>profession,professions=birthday<.words.>address</code>
+The brackets “>” and “<“ indicate if the term appears after or before the expression. The “<“- or “>”-expressions may appear anywhere in the statement.    
+<i>Example:</i>    
+<code>profession,professions=birthday<.words.>address</code>   
 The words in between the expressions for birthday and address stand then for the profession of the person.
 
 Process 5: Word patterns
 ---
-This process is the flag ship among myDistiller’s information extraction processes. It handles the most complex word patterns. Of course, the syntax is the same as in the named entities process.
-<i>Examples:</i> 
-<code>birthplace="born".Words
-author,authors=Words:name.lifetime."german"</code>
+This process is the flag ship among myDistiller’s information extraction processes. It handles the most complex word patterns. Of course, the syntax is the same as in the named entities process.   
+<i>Examples:</i>     
+`birthplace="born".Words`   
+`author,authors=Words:name.lifetime."german"`   
 
 This process results in more complex information patterns identified in and extracted from texts.
-<i>Example:</i>
+<i>Example:</i>   
 <code><author><name>Franz Kafka</name><lifetime>(<birthdate><date>1883-7-3</date></birthdate> – <death date><date>1924-6-3</date></death date>)</lifetime> was a German</author></code>
 
 Different documents different patterns
 ---
 Many named entities, all basic named entities and all connector patterns can be applied to all kind of documents. However, the more complex the word pattern the higher the probability that this pattern can be applied just to one kind of document. 
 In general, the patterns listed as named entities or word patterns are applied to all kind of documents. These are **generic patterns**. If they appear below a specific header indicating a certain type of document they are applied exclusively to this type of documents (**specific patterns**). All patterns up to the first <code>>>>header</code> are considered being generic. 
-<i>Example:</i>
-<code>>>>authors
-birthplace="born".Words
-author,authors=Words:name.lifetime."german"
-move,moves=date."move".words:destination
-death,deaths=words."dies";"died".?words,date
-play,plays="production";"premiere";"drama";"works".titles</code>
+<i>Example:</i>   
+`>>>authors`   
+`birthplace="born".Words`   
+`author,authors=Words:name.lifetime."german"`   
+`move,moves=date."move".words:destination`   
+`death,deaths=words."dies";"died".?words,date`   
+`play,plays="production";"premiere";"drama";"works".titles`   
 
 The identifiers following the three brackets (“>>>”) represent unique variable names for the document collection “authors”. All patterns listed <b>before</b> the first set of brackets are considered as generic patterns, i.e. they will be applied to <b>all</b> document collections.
 
 myDistiller classifies documents along their most significant header as defined by the user.
-<i>Example:</i>
-<code>authors=WIKIPEDIA</code>
+<i>Example:</i>   
+<code>authors=WIKIPEDIA</code>   
 The classifiers are listed in the file <code>identifiers.config</code>.
 In the absence of such a unique identifier myDistiller assigns the classifier **"ANY"** and applies all generic patterns to these documents.
 
