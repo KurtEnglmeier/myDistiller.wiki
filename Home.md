@@ -50,7 +50,7 @@ If you want to further process myDistiller's XML file we recommend its tool call
 
 Tutorial
 ===
-Check out our [tutorial] to learn more about myDistiller's information extraction.
+Check out our [Tutorial](myDistiller tutorial) to learn more about myDistiller's information extraction.
 
 Installation Guide
 ===
