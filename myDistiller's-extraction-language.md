@@ -33,8 +33,8 @@ There is one special syntax introduced here by myDistiller: “<code>;;</code>�
 
 Step 2: Basic named entities
 ---
-Basic named entities are the first elements to be identified and tagged. They <b>do not</b> use connector patterns. However, much like connector patterns they are also expressed using regular expressions.
-<i>Example:</i>
+Basic named entities are the first elements to be identified and tagged. They <b>do not</b> use connector patterns. However, much like connector patterns they are also expressed using regular expressions.   
+<i>Example:</i>   
 <code>date,dates=\d{4}-\d{1,2}-\d{1,2};;\d{1,2}&#91;/.]\d{1,2}&#91;./&#93;\d{4};;\d{4}-\d{1,2}</code>
 
 This process tags basic named entities in texts. You will find these elements in XML tags. 
@@ -43,17 +43,17 @@ This process tags basic named entities in texts. You will find these elements in
 Process 3: Named entities
 ---
 Named entities represent the first more complex patterns. They are made of regular expressions, fixed expressions, and connector patterns.
-<i>Example:</i>
-<code>time from="from".year:year
-time to="to".year:year
-time from="after".words.year:year
-lifetime,lifetimes="\(".date:birthdate.date:death date."\)"
-title,title=phrase:german."\(".phrase:english."\)"</code>
+<i>Example:</i>   
+`time from="from".year:year`   
+`time to="to".year:year`   
+`time from="after".words.year:year`   
+`lifetime,lifetimes="(".date:birthdate.date:death date.")"`   
+`title,title=phrase:german."(".phrase:english.")"`   
 
 myDistiller provides its own syntax for the definition of these patterns. Again, the patterns at the bottom layer are the “connector patterns”. They link data concepts with their instances in the texts.
 The syntax for the definition of word patterns is quite simple. It supports a handful of operators the users employ to define a pattern as a sequence of elements. The following abstract definition of a patterns summarizes myDistiller’s syntax. The Table below explains in more detail the functionality of the operators.
 
-<code>concept,concepts = element1.element2;element3.(element4,element5,element6):name.?element7</code>
+<code>concept,concepts = element1.element2;element3. (element4,element5,element6):name.?element7</code>
 
 On the left side of the equation the user defines the name of the pattern. The right side of the equation lists the sequence of elements the discovery service locates in data in order to indicate (and extract) the information items. The pattern can be assigned to a singular term and optionally also to the corresponding plural term, because people intuitively apply both forms when describing their patterns. 
 
