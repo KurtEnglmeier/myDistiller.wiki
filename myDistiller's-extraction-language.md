@@ -11,21 +11,21 @@ Step 1: Conversion of numbers and dates
 This process transforms numbers and dates expressed in words like “five hundred seventy six” or “February seven, twenty hundred fourteen” into the corresponding numeric representations: “576” and “2014-2-7”.
 
 In this process, myDistiller uses the following external data:   
-Numeric expressions in words: <code>numbers.words</code> or <code>numerales.palabras</code>   
-Word representations of months: <code>months.words</code> or <code>meses.palabras</code>   
-Word representations of days: <code>weekdays.words</code> or <code>dias.palabras</code>   
+*Numeric expressions* in words: <code>numbers.words</code> or <code>numerales.palabras</code>   
+*Word representations* of months: <code>months.words</code> or <code>meses.palabras</code>   
+*Word representations* of days: <code>weekdays.words</code> or <code>dias.palabras</code>   
 
 myDistiller extracts data from all text files using file extensions listed in <code>extensions.list</code>
 
 <b>Connector patterns</b>
 The first patterns used are the connector patterns. These are regular expressions reflecting basic data types like “date”, “numeric”, etc. These expressions are not applied directly, instead they are used by the following extraction processes, prevailingly the processes addressing named entities.
-<i>Examples:</i>
-<code>numeric,numerics=\d+(&#91;\-\.\,&#93;\d+)\*
-decimal,decimales=(\d{1,3}&#91;.,&#93;?)+\-?;;\d+&#91;,.&#93;\d+
-WORD,WORDS=\b\p{Lu}+(&#91;\-\p{Lu}'&#93;+)?\b
-Word,Words=\b\p{Lu}&#91;\p{Ll}'&#93;\*(\-?\p{Lu}&#91;\p{Ll}'&#93;\*)?\b
-word,words=\b\p{L}\*(\-?\p{L}\*)?\b
-year,years=&#91;1-2&#93;\d{3}(\-\d{1,2})?</code>
+<i>Examples:</i>   
+<code>numeric,numerics=\d+(&#91;\-\.\,&#93;\d+)\*   
+decimal,decimales=(\d{1,3}&#91;.,&#93;?)+\-?;;\d+&#91;,.&#93;\d+   
+WORD,WORDS=\b\p{Lu}+(&#91;\-\p{Lu}'&#93;+)?\b   
+Word,Words=\b\p{Lu}&#91;\p{Ll}'&#93;\*(\-?\p{Lu}&#91;\p{Ll}'&#93;\*)?\b   
+word,words=\b\p{L}\*(\-?\p{L}\*)?\b   
+year,years=&#91;1-2&#93;\d{3}(\-\d{1,2})?</code>   
 
 There is one special syntax introduced here by myDistiller: “<code>;;</code>” separates alternative patterns that shall be applied for the same pattern definition. 
 
