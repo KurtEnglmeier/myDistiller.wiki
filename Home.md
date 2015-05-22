@@ -101,9 +101,9 @@ For English language support these files are
 <br>number.words</code>
 
 For Spanish language support use:
-<code><br>meses.palabras
-<br>dias.palabras
-<br>numerales.palabras</code>
+`<code><br>meses.palabras`
+`<br>dias.palabras`
+`<br>numerales.palabras</code>`
 
 
 These auxiliary data have the form number in <code>words=number</code>. myDistiller replaces number in words by number.
