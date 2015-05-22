@@ -86,32 +86,29 @@ Supported input
 ---
 
 myDistiller identifies the files it has to process by their **file extensions**. Valid extensions are listed in <code>extensions.list</code>.
-<i>For example:</i>
-<code><br>txt
-<br>original</code>
+*For example:*   
+`txt`   
+`original`   
 
 Auxiliary files
 ---
 
 myDistiller requires three auxiliary files. They serve to convert months, weekdays, and numbers, that are expressed by words, into numeric representations.
 
-For English language support these files are
+For English language support these files are   
+`months.words`   
+`weekdays.words`   
+`number.words`   
 
-`months.words`
-
-`weekdays.words`
-
-`number.words`
-
-For Spanish language support use:
-`meses.palabras  
-dias.palabras  
-numerales.palabras`
+For Spanish language support use:   
+`meses.palabras`   
+`dias.palabras`   
+`numerales.palabras`   
 
 These auxiliary data have the form number in <code>words=number</code>. myDistiller replaces number in words by number.
-<i>Example:</i>
-<code><br>nineteen=19 in numbers.words
-<br>march=3 in months.words</code>
+*Example:*   
+`nineteen=19 in numbers.words`   
+`march=3 in months.words`   
 
 Document collections
 ---
@@ -121,7 +118,7 @@ Each document class (invoices, emails, articles, etc.) that stands for each docu
 In the absence of a declarative title the system automatically adds "ANY" as classification title and applies all generic patterns to this document.
 
 <i>Example:</i>
-We have a number of articles of authors from Wikipedia. We call this collection “<code>authors</code>”. All its articles have as title “<code>WIKIPEDIA</code>” somewhere at the top of the article. We therefore add to the identifiers’ list:
+We have a number of articles of authors from Wikipedia. We call this collection “<code>authors</code>”. All its articles have as title “<code>WIKIPEDIA</code>” somewhere at the top of the article. We therefore add to the identifiers’ list:   
 <code>authors=WIKIPEDIA</code>
 
 The label “authors” can also be used in the pattern files if we have specific patterns that should be applied only to documents from the collection containing Wikipedia articles on authors.
