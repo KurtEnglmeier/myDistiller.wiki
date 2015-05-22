@@ -56,10 +56,10 @@ We call the first document type **“authors”** and assign the significant tit
 When completed the content of the text file <code>“identifiers.config”</code> looks like this:
 - <code>authors=bio</code>
 - <code>economy=report</code>
-- <code>smartphones=descriptions</code>
+- <code>smartphones=descriptions</code>    
 Everything right of the equal sign is treated as Regular Expression. Just in case you need some more sophisticated identifiers.
 
-Please return to your named entities now and add the following line before the first pattern:
+Please return to your named entities now and add the following line before the first pattern:    
 <code>&gt;&gt;&gt;authors</code>
 
 If you run myDistiller again you see that Kafka’s biography is correctly tagged whereas the other texts remain untouched.
