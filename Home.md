@@ -70,8 +70,11 @@ The language selection (the international language string). For the time being i
 
 The structure of the entries:
 <code>CONFIG_DIR=your configuration directory  
+
 INPUT_DIR=your input directory  
+
 OUTPUT_DIR=your output directory  
+
 LOCALE=your locale</code>  
 
 <i>Example of the entries:</i>  
