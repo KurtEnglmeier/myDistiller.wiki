@@ -41,7 +41,7 @@ The example illustrates also the rationale for data integration and information 
 
 Self-service discovery addresses, among other things, ad-hoc requests for discovery that, like in the example above, are not too complex. The integration in terms of consolidating metadata schema on a broader organizational level is not always the most important issue in integration. The integration into the technical environment can be more important: what kind of input formats are supported by the discovery service, how are the results presented? For the time being, our service accepts input such as HTML, PDF, or plain text documents. The output is simply rendered in XML, in order to enable a smooth integration into follow-up processes for data analytics, visualization, reporting and the like.
 
-<b>Before you start we recommend you to make yourself familiar with [myDistiller's extraction language]. myDistiller's [tutorial] may give further insights.</b>
+<b>Before you start we recommend you to make yourself familiar with [myDistiller's extraction language]. myDistiller's [Tutorial](myDistiller tutorial) may give further insights.</b>
 
 Mining XML
 ===
