@@ -1,6 +1,5 @@
 myDistiller's extraction language
 ===
-[TOC]
 For information identification, myDistiller follows the principle of pattern recognition in texts. The definition of patterns starts with basic patterns expressed as regular expressions and aggregates gradually into larger compounds of patterns.
 For aggregation purposes, myDistiller provides its own syntax to shield users from the definition of complex Regular Expressions.
 The identified information is marked by XML-tags. The tags are labelled with names as defined by the user. When information identification is completed, myDistiller extracts the tags and transforms them into an XML presentation.
@@ -11,10 +10,10 @@ Step 1: Conversion of numbers and dates
 ---
 This process transforms numbers and dates expressed in words like “five hundred seventy six” or “February seven, twenty hundred fourteen” into the corresponding numeric representations: “576” and “2014-2-7”.
 
-In this process, myDistiller uses the following external data:
-Numeric expressions in words: <code>numbers.words</code> or <code>numerales.palabras</code>
-Word representations of months: <code>months.words</code> or <code>meses.palabras</code>
-Word representations of days: <code>weekdays.words</code> or <code>dias.palabras</code>
+In this process, myDistiller uses the following external data:   
+Numeric expressions in words: <code>numbers.words</code> or <code>numerales.palabras</code>   
+Word representations of months: <code>months.words</code> or <code>meses.palabras</code>   
+Word representations of days: <code>weekdays.words</code> or <code>dias.palabras</code>   
 
 myDistiller extracts data from all text files using file extensions listed in <code>extensions.list</code>
 
