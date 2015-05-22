@@ -29,4 +29,4 @@ myDistiller also discovers information when data are scattered over multiple sou
 She or he can write an instruction instead and delegates the job to myDistiller that reliably discovers the requested information.
 
 To illustrate myDistiller’s potential we delegated a request to myDistiller and let it operate on the (English) Wikipedia collection. We wanted to extract birth and death dates of German writers and to list their works with their original title and the corresponding English translation of the title. By checking a sample of Wikipedia pages, we familiarized ourselves with the way how these facts are represented (Figure 1) and defined the corresponding descriptive patterns using myDistiller’s instruction language (Figure 2). Its engine applied our instructions on this collection and returned the extracted information in XML format (Figure 3).
-
+![Example texts containing the data we're interested in](![distiller_fig1](https://cloud.githubusercontent.com/assets/12561070/7775594/1f13fb0a-00bd-11e5-9daf-c34b32934a5a.jpg))
