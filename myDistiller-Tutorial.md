@@ -104,7 +104,7 @@ With these instructions myDistiller produces the following annotation file (we j
 However, &lt;duration&gt;6 years&lt;/duration&gt; of recession have made clear that enforcing ... </code>
 The patterns mark durations and all instances of raising or falling phenomena or when they stay on the same level. If we want to link these changes with phenomenons we define a word pattern that may take the form <code>unemployment="unemployment".decrease;no change</code>
 Then we get the following XML file:
-
+![economyxml](https://cloud.githubusercontent.com/assets/12561070/7776545/61846f40-00c4-11e5-843a-0682de13e753.jpg)
 
 
 Something for data sensitives: handling whitespace
@@ -163,4 +163,5 @@ Variables like “Words” are *flexible and very powerful*, but they have also 
 We put the British zip code, for example, into the “Basic Named Entities”. It is quite unique and you can count on, that it doesn’t confuse with data that represent anything different from British zip codes. These patterns are applied before any Named Entities or Word Patterns. Slightly less unique are US zip codes and things look completely different concerning German zip codes.
 Much like streets, company names mostly have unique keywords, too. We use these keywords again as anchors. With company names, streets, and zip codes correctly located we can be more “generous” when addressing city names that obviously do not have any unique keywords in most cases. The US city, for instance, we locate as a combination of words with zip codes followed by further words standing for the country.
 Finally we identify data that represent company addresses with the most flexible pattern myDistiller supports: <code>company,companies=name,street,suite,city</code>
+![namedentities](https://cloud.githubusercontent.com/assets/12561070/7776591/92f82684-00c4-11e5-9555-bf952bd4bc4a.jpg)
 
